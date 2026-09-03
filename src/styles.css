@@ -1,0 +1,198 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * MediSense AI — Navy Trust design system.
+ *
+ * Palette: #0f1b3d, #1e3a5f, #3b6fa0, #e8edf3
+ * Fonts: Libre Baskerville (display) + IBM Plex Sans (body)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-display: "Libre Baskerville", Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Navy Trust base */
+  --background: oklch(0.233 0.067 266.586);
+  --foreground: oklch(0.944 0.010 252.908);
+  --card: oklch(0.346 0.074 256.051 / 0.72);
+  --card-foreground: oklch(0.944 0.010 252.908);
+  --popover: oklch(0.346 0.074 256.051);
+  --popover-foreground: oklch(0.944 0.010 252.908);
+  --primary: oklch(0.528 0.096 248.824);
+  --primary-foreground: oklch(0.944 0.010 252.908);
+  --secondary: oklch(0.346 0.074 256.051);
+  --secondary-foreground: oklch(0.944 0.010 252.908);
+  --muted: oklch(0.346 0.074 256.051 / 0.65);
+  --muted-foreground: oklch(0.800 0.020 252.908);
+  --accent: oklch(0.650 0.110 245);
+  --accent-foreground: oklch(0.233 0.067 266.586);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.944 0.010 252.908 / 0.14);
+  --input: oklch(0.944 0.010 252.908 / 0.18);
+  --ring: oklch(0.528 0.096 248.824);
+
+  --chart-1: oklch(0.528 0.096 248.824);
+  --chart-2: oklch(0.650 0.110 245);
+  --chart-3: oklch(0.800 0.080 250);
+  --chart-4: oklch(0.944 0.010 252.908);
+  --chart-5: oklch(0.346 0.074 256.051);
+  --sidebar: oklch(0.180 0.060 262);
+  --sidebar-foreground: oklch(0.944 0.010 252.908);
+  --sidebar-primary: oklch(0.528 0.096 248.824);
+  --sidebar-primary-foreground: oklch(0.944 0.010 252.908);
+  --sidebar-accent: oklch(0.346 0.074 256.051);
+  --sidebar-accent-foreground: oklch(0.944 0.010 252.908);
+  --sidebar-border: oklch(0.944 0.010 252.908 / 0.14);
+  --sidebar-ring: oklch(0.528 0.096 248.824);
+
+  --grad-hero: linear-gradient(135deg, oklch(0.528 0.096 248.824), oklch(0.650 0.110 245));
+  --grad-surface: linear-gradient(160deg, oklch(0.346 0.074 256.051 / 0.85), oklch(0.280 0.060 260 / 0.70));
+  --glow-primary: 0 0 40px oklch(0.528 0.096 248.824 / 0.35);
+  --glow-accent: 0 0 60px oklch(0.650 0.110 245 / 0.28);
+  --shadow-float: 0 30px 60px -20px oklch(0.050 0.030 260 / 0.85);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(1200px 600px at 15% -10%, oklch(0.528 0.096 248.824 / 0.14), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, oklch(0.650 0.110 245 / 0.10), transparent 60%),
+      var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── 3D utilities ──────────────────────────────────────────── */
+@utility scene-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+@utility card-3d {
+  background: var(--grad-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-float);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+}
+
+@utility card-3d-hover {
+  &:hover {
+    transform: translateZ(40px) rotateX(6deg) rotateY(-6deg);
+    box-shadow: var(--shadow-float), var(--glow-primary);
+  }
+}
+
+@utility text-gradient {
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@keyframes spin-y {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@keyframes float-3d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translate3d(0, -18px, 40px) rotateX(8deg) rotateY(-8deg); }
+}
+@keyframes helix-spin {
+  from { transform: rotateY(0deg) rotateZ(-8deg); }
+  to { transform: rotateY(360deg) rotateZ(-8deg); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px) translateZ(-80px) rotateX(-12deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility animate-float-3d { animation: float-3d 7s ease-in-out infinite; }
+@utility animate-spin-y { animation: spin-y 18s linear infinite; }
+@utility animate-rise-in { animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+.helix {
+  animation: helix-spin 14s linear infinite;
+  transform-style: preserve-3d;
+}
+.pill-3d {
+  transform-style: preserve-3d;
+  animation: spin-y 9s linear infinite;
+}
